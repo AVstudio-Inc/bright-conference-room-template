@@ -8,14 +8,6 @@
     "website": "https://avstudio.app"
   },
   "category": "corporate",
-  "tags": [
-    "conference-room",
-    "light",
-    "audio",
-    "video",
-    "crestron",
-    "timers"
-  ],
   "coverPage": "pages/start.page",
   "screens": [
     "tablet",
