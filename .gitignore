@@ -26,3 +26,8 @@ AVstudio UI/env/*.env
 *.tmp
 *.swp
 *~
+
+# Local editor tools and device configuration
+.agents/
+.mcp.json
+AVstudio UI/connectors/*.avstouch

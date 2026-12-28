@@ -1,10 +1,26 @@
-# Bright Conference Room — AVstudio NG Template
+# Bright Conference Room
 
-Template version: **0.1.0**. See [CHANGELOG.md](CHANGELOG.md).
+Route seven sources to three displays, dial a sample contact and explore camera
+presets. This light AVstudio interface is designed for **tablets, touch panels and large screens**.
+For the best layout, use landscape orientation. The gallery uses 1280 × 752 CSS pixels.
+Phones are unsupported. The room controls use a Crestron processor for physical equipment.
 
-A native AVstudio NG conference-room interface for presentation routing, audio calls,
-camera/PTZ control, volume/mute, and session shutdown. Intended as a starting point for
-commercial room installations with a separately programmed Crestron controller.
+Template version **1.0.0** · [Release notes](https://github.com/AVstudio-Inc/bright-conference-room-template/blob/main/CHANGELOG.md)
+
+## Try it without hardware
+
+Open the project in AVstudio and start Live Preview. If the catalog copy has no
+launch settings, run **AVstudio: 🅰🆅 Generate missing project files** first.
+Leave the Crestron fields blank. Health Check may note that the host is empty.
+If you opened the catalog preview, start on the Home screen.
+
+1. Choose **Start Presentation**. With displays A and C selected, choose **Laptop**.
+   Check the source labels on both displays. B keeps its previous source.
+2. Return Home and open **Audio Conference**. Pick a demo contact to fill the number field.
+   The keypad edits the number locally. Calls need a controller.
+3. Open **Camera Control** to explore camera controls. Movement and zoom require equipment.
+4. In the disconnected demo, open the power dialog and cancel the ten-second
+   countdown. With hardware connected, expiry requests a real shutdown.
 
 MIT covers AVstudio-Inc code, documentation and design. Third-party assets retain their
 own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
@@ -29,9 +45,11 @@ date/time elements and D-pad controls, plus three JavaScript functions and a the
 Local SVG icon sprites, JPEG backgrounds and font files are included; their rights status
 is documented separately. No external custom-element bundles or video files were found.
 
-## Download the template
+## Download from GitHub
 
-### Download ZIP — no Git required
+Skip this section if you already created the project from the AVstudio catalog.
+
+### Download ZIP without Git
 
 1. On this GitHub repository, choose **Code → Download ZIP**.
 2. Extract the archive to a folder on your computer.
@@ -45,8 +63,7 @@ is documented separately. No external custom-element bundles or video files were
    Alternatively, if Git is installed, use **Git: Clone** in VS Code with your
    repository's HTTPS URL, then open the cloned folder.
 
-Both options provide the native project files. Install the editor and configure your
-connection using the steps below.
+Both options provide the native project files. Hardware setup is optional.
 
 ## Install the editor
 
@@ -61,22 +78,20 @@ connection using the steps below.
    account or license setup, complete it through **AVstudio Profile**; the template's
    MIT license does not provide an AVstudio product license.
 
-## Open and configure
+## Optional Crestron setup
 
 1. Open the repository folder in VS Code and inspect `AVstudio UI/avstudio.config`.
    Preserve the native `AVstudio UI/` layout and relative resource paths.
-2. Copy `AVstudio UI/env/template.example.env` to `AVstudio UI/env/local.env`.
-   Replace the neutral host and fill in the IP ID, room ID and WebSocket token required
-   by your deployment. The example is intentionally not a working processor connection.
-3. Select your local environment using the AVstudio **env** status-bar control.
-   The connector uses documented `@env:KEY@` fields. No environment is selected by this
-   repository; select one for preview and the appropriate environment when building.
-   Never commit a real token, address book or environment file. Generated builds may
-   contain resolved credentials and are excluded from Git.
+2. Open `AVstudio UI/connectors/AVstudio LAB.crestron` in your deployment copy.
+   The host, IP ID, room ID and authentication token are blank. The demo needs no
+   environment file and sends no connection settings with the template.
+3. For hardware, bind the required fields to a private AVstudio environment in
+   your deployment copy. Keep credentials out of Git and any public previews.
+   Generated deployment builds can include resolved credentials.
 4. Keep the connector filename `connectors/AVstudio LAB.crestron`, or update every binding
    and action that references it. The filename contains no live connection data.
-5. Implement and verify [the Crestron join contract](docs/CRESTRON-JOIN-MAP.md) in your controller.
-6. Launch preview through **F5 → Start AVS Live Preview**, using the included launch configuration.
+5. Implement and verify [the Crestron join contract](https://github.com/AVstudio-Inc/bright-conference-room-template/blob/main/docs/CRESTRON-JOIN-MAP.md) in your controller.
+6. Launch preview through **F5 → Start AVS Live Preview**, using the repository launch configuration.
    This is an editor workflow, not a terminal command. The template was visually
    reviewed in a local Chrome preview on 2026-11-05; see the screenshots below.
 
@@ -107,9 +122,8 @@ preset state in Settings and opening/canceling the shutdown countdown.
 The owner confirms that the template was connected to a real Crestron processor and
 that a deployment build was generated. The build archive is excluded from this source
 repository. This does not establish acceptance of every function or compatibility with
-every listed target device. During disconnected preview, the neutral example host produces
-expected connection timeouts; contract-file and VS Code API warnings were also observed.
-License/notice inclusion in deployment archives has not been inspected in this review.
+every listed target device. Earlier previews used a placeholder host and showed connection timeouts. The connector now ships with all four connection fields empty.
+Verify license and notice inclusion in each hardware deployment archive.
 
 ## Other control systems and protocols
 
@@ -193,15 +207,15 @@ Presentation and camera photo sources/licenses are identified in THIRD_PARTY_NOT
 Microphone photography is credited to Pexels photo 194985. See docs/ICON-PROVENANCE.md
 for icon sources. Screenshots retain the underlying asset licenses.
 
-![Home activity launcher](docs/screenshots/home.png)
+![Home activity launcher](https://raw.githubusercontent.com/AVstudio-Inc/bright-conference-room-template/main/docs/screenshots/home.png)
 
 | Presentation                                                                       | Audio                                                                  |
 | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| ![Presentation source and destination controls](docs/screenshots/presentation.png) | ![Audio keypad and demonstration contacts](docs/screenshots/audio.png) |
+| ![Presentation source and destination controls](https://raw.githubusercontent.com/AVstudio-Inc/bright-conference-room-template/main/docs/screenshots/presentation.png) | ![Audio keypad and demonstration contacts](https://raw.githubusercontent.com/AVstudio-Inc/bright-conference-room-template/main/docs/screenshots/audio.png) |
 
 | Video                                                        | Settings                                                          |
 | ------------------------------------------------------------ | ----------------------------------------------------------------- |
-| ![Video camera and PTZ controls](docs/screenshots/video.png) | ![Settings and current room state](docs/screenshots/settings.png) |
+| ![Video camera and PTZ controls](https://raw.githubusercontent.com/AVstudio-Inc/bright-conference-room-template/main/docs/screenshots/video.png) | ![Settings and current room state](https://raw.githubusercontent.com/AVstudio-Inc/bright-conference-room-template/main/docs/screenshots/settings.png) |
 
 At 1280 × 752, all seven presentation sources and all three destination cards are visible.
 These captures document the interface, not verified operation of connected equipment.
@@ -223,8 +237,7 @@ AVstudio UI/
   pages/                   Start, Help, Settings, presentation/, audio/, video/, components/
   functions/               crestron/syncFeedback.js, presentation/routeSource.js,
                            system/shutdownCountdown.js
-  connectors/              Environment-backed Crestron configuration
-  env/                     Public example; real local environments are ignored
+  connectors/              Crestron connector with blank connection fields
   datasources/             Sources and demonstration contacts
   assets/                  Local SVG sprites and JPEG backgrounds
   theme/                   Native theme, CSS and fonts

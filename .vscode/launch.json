@@ -5,6 +5,11 @@
             "type": "avstudio-live",
             "request": "launch",
             "name": "Start AVS Live Preview"
+        },
+        {
+            "type": "avstudio-crestron",
+            "request": "launch",
+            "name": "Start Crestron Debugger"
         }
     ]
 }

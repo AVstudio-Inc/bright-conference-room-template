@@ -1,0 +1,28 @@
+name: Publish template
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Reviewed draft tag (vX.Y.Z)
+        type: string
+        required: true
+      record_sha256:
+        description: SHA-256 of the approved release.json
+        type: string
+        required: true
+      publish:
+        description: Publish the reviewed draft and deploy Pages
+        type: boolean
+        default: false
+jobs:
+  release:
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: AVstudio-Inc/avstudio-templates/.github/workflows/publish-template.yml@231a2d81e50704b51a867df9c925db61f6a04fb4
+    with:
+      registry_ref: 231a2d81e50704b51a867df9c925db61f6a04fb4
+      tag: ${{ inputs.tag }}
+      record_sha256: ${{ inputs.record_sha256 }}
+      publish: ${{ inputs.publish }}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "bright-conference-room",
+  "name": "Bright Conference Room",
+  "description": "Route seven sources to three displays, dial a sample contact and explore camera presets in a light conference room interface with Crestron controls.",
+  "developer": {
+    "name": "AVstudio Inc.",
+    "website": "https://avstudio.app"
+  },
+  "category": "corporate",
+  "tags": [
+    "conference-room",
+    "light",
+    "audio",
+    "video",
+    "crestron",
+    "timers"
+  ],
+  "coverPage": "pages/start.page",
+  "screens": [
+    "tablet",
+    "large"
+  ],
+  "galleryPages": [
+    "pages/presentation/presentation.page",
+    "pages/audio/audio.page",
+    "pages/video/video.page"
+  ]
+}

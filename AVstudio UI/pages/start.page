@@ -229,7 +229,7 @@
                     "variant": "datetime",
                     "width": {
                         "width": {
-                            "value": 80,
+                            "value": 96,
                             "unit": "%",
                             "uuid": "3c5e17ac-b943-472f-9882-5e9ff0e6fbbd"
                         },
@@ -277,7 +277,7 @@
                         "uuid": "a8f5709d-2393-4e3a-88d8-9e8bf17a15a5"
                     },
                     "fontSize": {
-                        "value": 68,
+                        "value": 54,
                         "unit": "px"
                     },
                     "text": "",

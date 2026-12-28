@@ -12,7 +12,7 @@
     width: 100%;
     color: inherit;
     font-family: inherit;
-    font-size: 68px;
+    font-size: min(54px, 4.6vw);
     text-align: center;
     text-shadow:
         0 10px 8px rgba(48, 48, 68, 0.10),
@@ -27,6 +27,19 @@
     color: #1478ff;
     font-family: audiowide_regular_d0232764ae;
     text-align: right;
+}
+
+/* Keep two-digit hours and the full date visible on narrow touch panels. */
+@media (max-width: 1199px) {
+    .hero-date-time {
+        --av-element-dateTime-fontSize: min(54px, 4.6vw) !important;
+        --av-element-dateTime-dateFontSize: min(28px, 2.8vw) !important;
+    }
+
+    .presentation-date-time {
+        --av-element-dateTime-fontSize: clamp(16px, 1.9vw, 25px) !important;
+        --av-element-dateTime-dateFontSize: clamp(16px, 1.9vw, 25px) !important;
+    }
 }
 
 .element{
